@@ -1,0 +1,1884 @@
+/**
+ * Neon Visual Customizer - Frontend Styles
+ *
+ * @package Neon_Visual_Customizer
+ * @since   2.0.0
+ */
+
+/* ==========================================================================
+   CSS Variables
+   ========================================================================== */
+
+:root {
+    --nvc-primary: #ff0080;
+    --nvc-primary-dark: #cc0066;
+    --nvc-secondary: #1a1a2e;
+    --nvc-background: #0f0f1a;
+    --nvc-surface: #16162a;
+    --nvc-border: #2a2a4a;
+    --nvc-text: #ffffff;
+    --nvc-text-muted: #a0a0b0;
+    --nvc-success: #00ff80;
+    --nvc-error: #ff4444;
+    --nvc-glow: 0 0 20px var(--nvc-primary);
+    --nvc-radius: 8px;
+    --nvc-radius-lg: 16px;
+    --nvc-transition: all 0.3s ease;
+}
+
+/* ==========================================================================
+   Customizer Button
+   ========================================================================== */
+
+.nvc-customizer-button-wrap {
+    margin: 15px 0;
+}
+
+.nvc-open-customizer {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, var(--nvc-primary), var(--nvc-primary-dark));
+    color: #fff;
+    border: none;
+    border-radius: var(--nvc-radius);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--nvc-transition);
+    box-shadow: var(--nvc-glow);
+}
+
+.nvc-open-customizer:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px var(--nvc-primary);
+}
+
+.nvc-open-customizer svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* ==========================================================================
+   Modal Container
+   ========================================================================== */
+
+.nvc-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.nvc-modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(5px);
+}
+
+.nvc-modal-container {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    max-height: 90vh;
+    background: var(--nvc-background);
+    border-radius: var(--nvc-radius-lg);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* ==========================================================================
+   Modal Header
+   ========================================================================== */
+
+.nvc-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 25px;
+    background: var(--nvc-surface);
+    border-bottom: 1px solid var(--nvc-border);
+}
+
+.nvc-modal-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--nvc-text);
+}
+
+.nvc-modal-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: none;
+    color: var(--nvc-text-muted);
+    cursor: pointer;
+    border-radius: 50%;
+    transition: var(--nvc-transition);
+}
+
+.nvc-modal-close:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--nvc-text);
+}
+
+/* ==========================================================================
+   Modal Body - Layout
+   ========================================================================== */
+
+.nvc-modal-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 25px;
+}
+
+.nvc-customizer-layout {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 25px;
+    height: 100%;
+}
+
+/* ==========================================================================
+   Preview Panel
+   ========================================================================== */
+
+.nvc-preview-panel {
+    display: flex;
+    flex-direction: column;
+}
+
+.nvc-preview-header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-bottom: 15px;
+}
+
+.nvc-preview-toggle {
+    display: flex;
+    background: var(--nvc-surface);
+    border-radius: var(--nvc-radius);
+    padding: 4px;
+}
+
+.nvc-preview-btn {
+    padding: 8px 16px;
+    background: transparent;
+    border: none;
+    color: var(--nvc-text-muted);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: var(--nvc-transition);
+}
+
+.nvc-preview-btn.active {
+    background: var(--nvc-primary);
+    color: #fff;
+}
+
+.nvc-preview-container {
+    position: relative;
+    flex: 1;
+    background: var(--nvc-surface);
+    border-radius: var(--nvc-radius);
+    overflow: hidden;
+    min-height: 400px;
+}
+
+.nvc-preview-area {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: none;
+}
+
+.nvc-preview-area.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#nvc-canvas {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+#nvc-three-container {
+    width: 100%;
+    height: 100%;
+}
+
+.nvc-preview-loading {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 15, 26, 0.9);
+    color: var(--nvc-text-muted);
+    font-size: 14px;
+}
+
+/* Size Indicator */
+.nvc-size-indicator {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid var(--nvc-border);
+    border-radius: var(--nvc-radius);
+    color: var(--nvc-text);
+    font-size: 12px;
+    font-weight: 500;
+    backdrop-filter: blur(5px);
+    transition: var(--nvc-transition);
+    z-index: 10;
+}
+
+.nvc-size-indicator:hover {
+    background: rgba(0, 0, 0, 0.85);
+    border-color: var(--nvc-primary);
+}
+
+.nvc-size-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--nvc-primary);
+}
+
+.nvc-current-size-label {
+    white-space: nowrap;
+}
+
+/* Animation Controls */
+.nvc-animation-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+    padding: 10px 15px;
+    background: var(--nvc-surface);
+    border-radius: var(--nvc-radius);
+}
+
+.nvc-animation-controls label {
+    color: var(--nvc-text-muted);
+    font-size: 14px;
+}
+
+.nvc-animation-controls select {
+    flex: 1;
+    padding: 8px 12px;
+    background: var(--nvc-background);
+    border: 1px solid var(--nvc-border);
+    border-radius: 6px;
+    color: var(--nvc-text);
+    font-size: 14px;
+}
+
+/* ==========================================================================
+   Options Panel
+   ========================================================================== */
+
+.nvc-options-panel {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Tabs */
+.nvc-tabs {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--nvc-border);
+    flex-wrap: wrap;
+}
+
+.nvc-tab {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px;
+    background: transparent;
+    border: 1px solid var(--nvc-border);
+    border-radius: var(--nvc-radius);
+    color: var(--nvc-text-muted);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--nvc-transition);
+}
+
+.nvc-tab:hover {
+    border-color: var(--nvc-primary);
+    color: var(--nvc-text);
+}
+
+.nvc-tab.active {
+    background: var(--nvc-primary);
+    border-color: var(--nvc-primary);
+    color: #fff;
+}
+
+.nvc-tab svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Tab Content */
+.nvc-tab-content {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.nvc-tab-pane {
+    display: none;
+}
+
+.nvc-tab-pane.active {
+    display: block;
+}
+
+/* Form Groups */
+.nvc-form-group {
+    margin-bottom: 20px;
+}
+
+.nvc-form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--nvc-text);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.nvc-form-group textarea,
+.nvc-form-group select {
+    width: 100%;
+    padding: 12px 15px;
+    background: var(--nvc-surface);
+    border: 1px solid var(--nvc-border);
+    border-radius: var(--nvc-radius);
+    color: var(--nvc-text);
+    font-size: 15px;
+    resize: none;
+    transition: var(--nvc-transition);
+}
+
+.nvc-form-group textarea:focus,
+.nvc-form-group select:focus {
+    outline: none;
+    border-color: var(--nvc-primary);
+    box-shadow: 0 0 0 3px rgba(255, 0, 128, 0.2);
+}
+
+.nvc-form-group select {
+    cursor: pointer;
+}
+
+.nvc-char-count {
+    display: block;
+    text-align: right;
+    margin-top: 5px;
+    color: var(--nvc-text-muted);
+    font-size: 12px;
+}
+
+/* Slider Control */
+.nvc-slider-control {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.nvc-slider-control input[type="range"] {
+    flex: 1;
+    height: 6px;
+    background: var(--nvc-surface);
+    border-radius: 3px;
+    appearance: none;
+    cursor: pointer;
+}
+
+.nvc-slider-control input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    background: var(--nvc-primary);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 10px var(--nvc-primary);
+}
+
+.nvc-slider-value {
+    min-width: 50px;
+    color: var(--nvc-text-muted);
+    font-size: 14px;
+}
+
+/* Color Grid */
+.nvc-color-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 8px;
+}
+
+.nvc-color-swatch {
+    position: relative;
+    width: 100%;
+    padding-bottom: 100%;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: var(--nvc-transition);
+}
+
+.nvc-color-swatch:hover {
+    transform: scale(1.1);
+}
+
+.nvc-color-swatch.active {
+    border-color: #fff;
+}
+
+.nvc-color-check {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: var(--nvc-transition);
+}
+
+.nvc-color-swatch.active .nvc-color-check {
+    opacity: 1;
+}
+
+.nvc-tube-colors {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 150px;
+}
+
+/* ==========================================================================
+   Image Upload
+   ========================================================================== */
+
+.nvc-upload-area {
+    position: relative;
+    border: 2px dashed var(--nvc-border);
+    border-radius: var(--nvc-radius);
+    padding: 30px;
+    text-align: center;
+    transition: var(--nvc-transition);
+    cursor: pointer;
+}
+
+.nvc-upload-area:hover,
+.nvc-upload-area.dragover {
+    border-color: var(--nvc-primary);
+    background: rgba(255, 0, 128, 0.05);
+}
+
+.nvc-upload-placeholder svg {
+    color: var(--nvc-text-muted);
+    margin-bottom: 15px;
+}
+
+.nvc-upload-placeholder p {
+    color: var(--nvc-text);
+    font-size: 15px;
+    margin: 0 0 8px;
+}
+
+.nvc-upload-formats {
+    color: var(--nvc-text-muted);
+    font-size: 12px;
+}
+
+.nvc-upload-preview {
+    position: relative;
+}
+
+.nvc-upload-preview img {
+    max-width: 100%;
+    max-height: 200px;
+    border-radius: var(--nvc-radius);
+}
+
+.nvc-remove-upload {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.7);
+    border: none;
+    border-radius: 50%;
+    color: #fff;
+    cursor: pointer;
+    transition: var(--nvc-transition);
+}
+
+.nvc-remove-upload:hover {
+    background: var(--nvc-error);
+}
+
+.nvc-upload-progress {
+    text-align: center;
+}
+
+.nvc-progress-bar {
+    height: 6px;
+    background: var(--nvc-surface);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.nvc-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--nvc-primary), var(--nvc-success));
+    border-radius: 3px;
+    animation: nvc-progress 1.5s ease-in-out infinite;
+}
+
+@keyframes nvc-progress {
+    0% { width: 0; }
+    50% { width: 70%; }
+    100% { width: 100%; }
+}
+
+/* Position Controls */
+.nvc-position-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.nvc-position-btn {
+    flex: 1;
+    padding: 10px;
+    background: var(--nvc-surface);
+    border: 1px solid var(--nvc-border);
+    border-radius: var(--nvc-radius);
+    color: var(--nvc-text-muted);
+    font-size: 13px;
+    cursor: pointer;
+    transition: var(--nvc-transition);
+}
+
+.nvc-position-btn:hover,
+.nvc-position-btn.active {
+    border-color: var(--nvc-primary);
+    color: var(--nvc-primary);
+}
+
+/* Drag Hint */
+.nvc-drag-hint {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 15px;
+    background: rgba(255, 0, 128, 0.1);
+    border: 1px dashed var(--nvc-primary);
+    border-radius: var(--nvc-radius);
+    margin-bottom: 15px;
+    color: var(--nvc-primary);
+    font-size: 13px;
+}
+
+.nvc-drag-hint svg {
+    flex-shrink: 0;
+    opacity: 0.8;
+}
+
+.nvc-position-presets {
+    margin-bottom: 10px;
+}
+
+.nvc-preset-label {
+    display: block;
+    font-size: 12px;
+    color: var(--nvc-text-muted);
+    margin-bottom: 8px;
+}
+
+.nvc-position-coords-wrap {
+    margin-top: 10px;
+    text-align: center;
+}
+
+.nvc-position-coords {
+    display: inline-block;
+    padding: 5px 12px;
+    background: var(--nvc-surface);
+    border-radius: var(--nvc-radius);
+    font-size: 11px;
+    color: var(--nvc-text-muted);
+    font-family: monospace;
+}
+
+/* Text Position Controls */
+.nvc-text-position-group {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--nvc-border);
+}
+
+.nvc-drag-hint-text {
+    background: rgba(0, 255, 255, 0.1);
+    border-color: #00ffff;
+    color: #00ffff;
+}
+
+.nvc-text-position-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.nvc-reset-text-position {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: var(--nvc-surface);
+    border: 1px solid var(--nvc-border);
+    border-radius: var(--nvc-radius);
+    color: var(--nvc-text-muted);
+    font-size: 12px;
+    cursor: pointer;
+    transition: var(--nvc-transition);
+}
+
+.nvc-reset-text-position:hover {
+    border-color: #00ffff;
+    color: #00ffff;
+}
+
+.nvc-text-position-coords {
+    display: inline-block;
+    padding: 5px 12px;
+    background: var(--nvc-surface);
+    border-radius: var(--nvc-radius);
+    font-size: 11px;
+    color: #00ffff;
+    font-family: monospace;
+    min-width: 100px;
+    text-align: center;
+}
+
+/* ==========================================================================
+   Size Options
+   ========================================================================== */
+
+.nvc-size-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nvc-size-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px;
+    background: var(--nvc-surface);
+    border: 2px solid var(--nvc-border);
+    border-radius: var(--nvc-radius);
+    cursor: pointer;
+    transition: var(--nvc-transition);
+}
+
+.nvc-size-option:hover {
+    border-color: var(--nvc-primary);
+}
+
+.nvc-size-option.active,
+.nvc-size-option:has(input:checked) {
+    border-color: var(--nvc-primary);
+    background: rgba(255, 0, 128, 0.1);
+}
+
+.nvc-size-option input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+.nvc-size-label {
+    color: var(--nvc-text);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.nvc-size-multiplier {
+    color: var(--nvc-primary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   Modal Footer
+   ========================================================================== */
+
+.nvc-modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 25px;
+    background: var(--nvc-surface);
+    border-top: 1px solid var(--nvc-border);
+}
+
+.nvc-price-display {
+    display: flex;
+    flex-direction: column;
+}
+
+.nvc-price-label {
+    color: var(--nvc-text-muted);
+    font-size: 13px;
+}
+
+.nvc-price-value {
+    color: var(--nvc-text);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+/* Quantity Control */
+.nvc-quantity-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nvc-quantity-control label {
+    color: var(--nvc-text-muted);
+    font-size: 14px;
+}
+
+.nvc-qty-wrapper {
+    display: flex;
+    align-items: center;
+    background: var(--nvc-background);
+    border: 1px solid var(--nvc-border);
+    border-radius: var(--nvc-radius);
+}
+
+.nvc-qty-btn {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: var(--nvc-text);
+    font-size: 18px;
+    cursor: pointer;
+    transition: var(--nvc-transition);
+}
+
+.nvc-qty-btn:hover {
+    color: var(--nvc-primary);
+}
+
+.nvc-qty-wrapper input {
+    width: 50px;
+    padding: 8px;
+    background: transparent;
+    border: none;
+    border-left: 1px solid var(--nvc-border);
+    border-right: 1px solid var(--nvc-border);
+    color: var(--nvc-text);
+    font-size: 15px;
+    text-align: center;
+}
+
+.nvc-qty-wrapper input:focus {
+    outline: none;
+}
+
+/* Add to Cart Button */
+.nvc-add-to-cart {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 30px;
+    background: linear-gradient(135deg, var(--nvc-primary), var(--nvc-primary-dark));
+    border: none;
+    border-radius: var(--nvc-radius);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--nvc-transition);
+    box-shadow: var(--nvc-glow);
+}
+
+.nvc-add-to-cart:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px var(--nvc-primary);
+}
+
+.nvc-add-to-cart:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ==========================================================================
+   Success Message
+   ========================================================================== */
+
+.nvc-success-message {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--nvc-background);
+    text-align: center;
+    padding: 60px 40px;
+    overflow: visible !important;
+    z-index: 9999;
+    box-sizing: border-box;
+}
+
+.nvc-success-icon {
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nvc-success-message svg {
+    color: var(--nvc-success);
+    flex-shrink: 0;
+    width: 64px;
+    height: 64px;
+}
+
+.nvc-success-message h3 {
+    color: var(--nvc-text) !important;
+    font-size: 32px !important;
+    font-weight: 700 !important;
+    margin: 0 0 15px 0 !important;
+    padding: 0 !important;
+    line-height: 1.2 !important;
+    overflow: visible !important;
+    white-space: nowrap !important;
+    text-overflow: unset !important;
+    display: block !important;
+    width: auto !important;
+    max-width: none !important;
+    text-align: center !important;
+}
+
+.nvc-success-message p {
+    color: var(--nvc-text-muted);
+    font-size: 16px;
+    margin: 0 0 20px 0;
+    padding: 0;
+    line-height: 1.5;
+    max-width: 400px;
+}
+
+.nvc-auto-close-msg {
+    font-size: 13px !important;
+    color: var(--nvc-text-muted) !important;
+    opacity: 0.7;
+    margin-top: 0 !important;
+    margin-bottom: 25px !important;
+}
+
+.nvc-success-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.nvc-success-actions .button {
+    padding: 12px 24px;
+    background: var(--nvc-surface);
+    border: 1px solid var(--nvc-border);
+    border-radius: var(--nvc-radius);
+    color: var(--nvc-text);
+    font-size: 14px;
+    cursor: pointer;
+    transition: var(--nvc-transition);
+}
+
+.nvc-success-actions .button:hover {
+    border-color: var(--nvc-primary);
+}
+
+.nvc-success-actions .button.alt {
+    background: var(--nvc-primary);
+    border-color: var(--nvc-primary);
+}
+
+/* ==========================================================================
+   Spinner
+   ========================================================================== */
+
+.nvc-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--nvc-surface);
+    border-top-color: var(--nvc-primary);
+    border-radius: 50%;
+    animation: nvc-spin 0.8s linear infinite;
+    margin-bottom: 15px;
+}
+
+.nvc-spinner-small {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: nvc-spin 0.8s linear infinite;
+}
+
+@keyframes nvc-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ==========================================================================
+   SVG Filters (Hidden)
+   ========================================================================== */
+
+.nvc-svg-filters {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+/* ==========================================================================
+   Responsive Styles
+   ========================================================================== */
+
+@media (max-width: 992px) {
+    .nvc-customizer-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .nvc-preview-panel {
+        order: 2;
+    }
+
+    .nvc-options-panel {
+        order: 1;
+    }
+
+    .nvc-preview-container {
+        min-height: 300px;
+    }
+}
+
+@media (max-width: 768px) {
+    .nvc-modal {
+        padding: 10px;
+    }
+
+    .nvc-modal-container {
+        max-height: 95vh;
+    }
+
+    .nvc-modal-header {
+        padding: 15px 20px;
+    }
+
+    .nvc-modal-title {
+        font-size: 16px;
+    }
+
+    .nvc-modal-body {
+        padding: 15px;
+    }
+
+    .nvc-tabs {
+        gap: 3px;
+    }
+
+    .nvc-tab {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    .nvc-tab svg {
+        display: none;
+    }
+
+    .nvc-color-grid {
+        grid-template-columns: repeat(6, 1fr);
+    }
+
+    .nvc-modal-footer {
+        flex-wrap: wrap;
+        padding: 15px 20px;
+    }
+
+    .nvc-price-display {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+        margin-bottom: 15px;
+    }
+
+    .nvc-price-value {
+        font-size: 20px;
+    }
+
+    .nvc-add-to-cart {
+        flex: 1;
+    }
+}
+
+@media (max-width: 480px) {
+    .nvc-color-grid {
+        grid-template-columns: repeat(5, 1fr);
+    }
+
+    .nvc-size-option {
+        padding: 12px;
+    }
+
+    .nvc-size-label {
+        font-size: 13px;
+    }
+
+    .nvc-success-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .nvc-success-actions .button {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* ==========================================================================
+   Canvas Toolbar (Undo/Redo)
+   ========================================================================== */
+
+.nvc-canvas-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    background: var(--nvc-surface);
+    border-radius: var(--nvc-radius);
+    margin-bottom: 10px;
+}
+
+.nvc-toolbar-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: var(--nvc-background);
+    border: 1px solid var(--nvc-border);
+    border-radius: 6px;
+    color: var(--nvc-text-muted);
+    cursor: pointer;
+    transition: var(--nvc-transition);
+}
+
+.nvc-toolbar-btn:hover:not(:disabled) {
+    border-color: var(--nvc-primary);
+    color: var(--nvc-primary);
+}
+
+.nvc-toolbar-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.nvc-toolbar-separator {
+    width: 1px;
+    height: 20px;
+    background: var(--nvc-border);
+    margin: 0 5px;
+}
+
+.nvc-toolbar-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--nvc-text-muted);
+    font-size: 12px;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: var(--nvc-transition);
+}
+
+.nvc-toolbar-checkbox:hover {
+    background: var(--nvc-background);
+    color: var(--nvc-text);
+}
+
+.nvc-toolbar-checkbox input {
+    accent-color: var(--nvc-primary);
+}
+
+/* ==========================================================================
+   Design Zone Tabs
+   ========================================================================== */
+
+.nvc-zone-tabs {
+    display: flex;
+    gap: 5px;
+    padding: 8px 10px;
+    background: var(--nvc-surface);
+    border-radius: var(--nvc-radius);
+    margin-bottom: 10px;
+}
+
+.nvc-zone-tab {
+    padding: 8px 16px;
+    background: transparent;
+    border: 1px solid var(--nvc-border);
+    border-radius: 6px;
+    color: var(--nvc-text-muted);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--nvc-transition);
+}
+
+.nvc-zone-tab:hover {
+    border-color: var(--nvc-primary);
+    color: var(--nvc-text);
+}
+
+.nvc-zone-tab.active {
+    background: var(--nvc-primary);
+    border-color: var(--nvc-primary);
+    color: #fff;
+}
+
+/* ==========================================================================
+   3D View Controls
+   ========================================================================== */
+
+.nvc-3d-controls {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    right: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    background: rgba(0, 0, 0, 0.8);
+    border-radius: var(--nvc-radius);
+    backdrop-filter: blur(5px);
+}
+
+.nvc-3d-view-switcher {
+    display: flex;
+    gap: 5px;
+}
+
+.nvc-3d-view-btn {
+    padding: 6px 12px;
+    background: var(--nvc-surface);
+    border: 1px solid var(--nvc-border);
+    border-radius: 4px;
+    color: var(--nvc-text-muted);
+    font-size: 11px;
+    cursor: pointer;
+    transition: var(--nvc-transition);
+}
+
+.nvc-3d-view-btn:hover,
+.nvc-3d-view-btn.active {
+    background: var(--nvc-primary);
+    border-color: var(--nvc-primary);
+    color: #fff;
+}
+
+.nvc-3d-options {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nvc-3d-auto-rotate-label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--nvc-text-muted);
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.nvc-3d-auto-rotate-label input {
+    accent-color: var(--nvc-primary);
+}
+
+.nvc-btn-small {
+    padding: 6px 12px;
+    background: var(--nvc-surface);
+    border: 1px solid var(--nvc-border);
+    border-radius: 4px;
+    color: var(--nvc-text-muted);
+    font-size: 11px;
+    cursor: pointer;
+    transition: var(--nvc-transition);
+}
+
+.nvc-btn-small:hover {
+    border-color: var(--nvc-primary);
+    color: var(--nvc-text);
+}
+
+/* ==========================================================================
+   Image Rotation Controls
+   ========================================================================== */
+
+.nvc-rotation-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nvc-rotation-presets {
+    display: flex;
+    gap: 8px;
+}
+
+.nvc-rotation-preset {
+    flex: 1;
+    padding: 8px 12px;
+    background: var(--nvc-surface);
+    border: 1px solid var(--nvc-border);
+    border-radius: 6px;
+    color: var(--nvc-text-muted);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--nvc-transition);
+}
+
+.nvc-rotation-preset:hover,
+.nvc-rotation-preset.active {
+    border-color: var(--nvc-primary);
+    color: var(--nvc-primary);
+}
+
+/* ==========================================================================
+   Image Flip Controls
+   ========================================================================== */
+
+.nvc-flip-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.nvc-flip-btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 12px;
+    background: var(--nvc-surface);
+    border: 1px solid var(--nvc-border);
+    border-radius: var(--nvc-radius);
+    color: var(--nvc-text-muted);
+    font-size: 11px;
+    cursor: pointer;
+    transition: var(--nvc-transition);
+}
+
+.nvc-flip-btn:hover {
+    border-color: var(--nvc-primary);
+    color: var(--nvc-text);
+}
+
+.nvc-flip-btn.active {
+    background: rgba(255, 0, 128, 0.1);
+    border-color: var(--nvc-primary);
+    color: var(--nvc-primary);
+}
+
+.nvc-flip-btn svg {
+    opacity: 0.8;
+}
+
+/* ==========================================================================
+   Crop Tool
+   ========================================================================== */
+
+.nvc-crop-controls {
+    margin-top: 10px;
+}
+
+.nvc-crop-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: var(--nvc-surface);
+    border: 1px solid var(--nvc-border);
+    border-radius: var(--nvc-radius);
+    color: var(--nvc-text);
+    font-size: 13px;
+    cursor: pointer;
+    transition: var(--nvc-transition);
+}
+
+.nvc-crop-btn:hover {
+    border-color: var(--nvc-primary);
+    color: var(--nvc-primary);
+}
+
+.nvc-crop-hint {
+    color: var(--nvc-text-muted);
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.nvc-crop-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.nvc-btn-success {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 16px;
+    background: var(--nvc-success);
+    border: none;
+    border-radius: 6px;
+    color: #000;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--nvc-transition);
+}
+
+.nvc-btn-success:hover {
+    opacity: 0.9;
+}
+
+.nvc-btn-cancel {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 16px;
+    background: var(--nvc-surface);
+    border: 1px solid var(--nvc-border);
+    border-radius: 6px;
+    color: var(--nvc-text-muted);
+    font-size: 12px;
+    cursor: pointer;
+    transition: var(--nvc-transition);
+}
+
+.nvc-btn-cancel:hover {
+    border-color: var(--nvc-error);
+    color: var(--nvc-error);
+}
+
+/* ==========================================================================
+   Text Alignment Controls
+   ========================================================================== */
+
+.nvc-text-align-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.nvc-text-align-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    background: var(--nvc-surface);
+    border: 1px solid var(--nvc-border);
+    border-radius: 6px;
+    color: var(--nvc-text-muted);
+    cursor: pointer;
+    transition: var(--nvc-transition);
+}
+
+.nvc-text-align-btn:hover {
+    border-color: var(--nvc-primary);
+    color: var(--nvc-text);
+}
+
+.nvc-text-align-btn.active {
+    background: rgba(255, 0, 128, 0.1);
+    border-color: var(--nvc-primary);
+    color: var(--nvc-primary);
+}
+
+/* ==========================================================================
+   Letter Spacing & Text Curve
+   ========================================================================== */
+
+.nvc-curve-icon {
+    font-size: 16px;
+    color: var(--nvc-text-muted);
+}
+
+.nvc-hint-text {
+    display: block;
+    margin-top: 5px;
+    color: var(--nvc-text-muted);
+    font-size: 11px;
+    font-style: italic;
+}
+
+/* ==========================================================================
+   Text Layers
+   ========================================================================== */
+
+.nvc-add-layer-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: var(--nvc-surface);
+    border: 1px dashed var(--nvc-border);
+    border-radius: var(--nvc-radius);
+    color: var(--nvc-text-muted);
+    font-size: 12px;
+    cursor: pointer;
+    transition: var(--nvc-transition);
+}
+
+.nvc-add-layer-btn:hover {
+    border-color: var(--nvc-primary);
+    color: var(--nvc-primary);
+    border-style: solid;
+}
+
+/* ==========================================================================
+   Layers Panel
+   ========================================================================== */
+
+.nvc-layers-hint {
+    color: var(--nvc-text-muted);
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.nvc-layers-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-height: 250px;
+    overflow-y: auto;
+    padding: 10px;
+    background: var(--nvc-background);
+    border: 1px solid var(--nvc-border);
+    border-radius: var(--nvc-radius);
+}
+
+.nvc-layers-empty {
+    text-align: center;
+    color: var(--nvc-text-muted);
+    font-size: 12px;
+    padding: 20px;
+}
+
+.nvc-layer-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background: var(--nvc-surface);
+    border: 1px solid var(--nvc-border);
+    border-radius: 6px;
+    cursor: move;
+    transition: var(--nvc-transition);
+}
+
+.nvc-layer-item:hover {
+    border-color: var(--nvc-primary);
+}
+
+.nvc-layer-icon {
+    font-size: 14px;
+}
+
+.nvc-layer-name {
+    flex: 1;
+    color: var(--nvc-text);
+    font-size: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.nvc-layer-actions {
+    display: flex;
+    gap: 5px;
+}
+
+.nvc-layer-actions button {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    font-size: 12px;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: var(--nvc-transition);
+}
+
+.nvc-layer-actions button:hover {
+    opacity: 1;
+}
+
+.nvc-layers-actions {
+    margin-top: 10px;
+}
+
+.nvc-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px;
+    background: var(--nvc-surface);
+    border: 1px solid var(--nvc-border);
+    border-radius: var(--nvc-radius);
+    color: var(--nvc-text);
+    font-size: 13px;
+    cursor: pointer;
+    transition: var(--nvc-transition);
+}
+
+.nvc-btn-secondary:hover {
+    border-color: var(--nvc-primary);
+    color: var(--nvc-primary);
+}
+
+/* ==========================================================================
+   Show Image Controls When Image Uploaded
+   ========================================================================== */
+
+.nvc-image-rotation,
+.nvc-image-flip,
+.nvc-image-crop,
+.nvc-laser-effect {
+    padding-top: 15px;
+    border-top: 1px solid var(--nvc-border);
+    margin-top: 15px;
+}
+
+/* ==========================================================================
+   Laser Print Effect Controls
+   ========================================================================== */
+
+.nvc-laser-effect {
+    background: linear-gradient(135deg, rgba(139, 90, 43, 0.1), rgba(101, 67, 33, 0.05));
+    border-radius: var(--nvc-radius);
+    padding: 15px !important;
+    margin: 15px 0 !important;
+}
+
+.nvc-laser-effect > label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    color: #d4a574;
+    font-weight: 600;
+}
+
+.nvc-laser-effect > label::before {
+    content: "🔥";
+    font-size: 16px;
+}
+
+/* Toggle Switch */
+.nvc-laser-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.nvc-switch {
+    position: relative;
+    display: inline-block;
+    width: 48px;
+    height: 26px;
+}
+
+.nvc-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.nvc-switch-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--nvc-surface);
+    border: 1px solid var(--nvc-border);
+    border-radius: 26px;
+    transition: var(--nvc-transition);
+}
+
+.nvc-switch-slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 2px;
+    bottom: 2px;
+    background-color: var(--nvc-text-muted);
+    border-radius: 50%;
+    transition: var(--nvc-transition);
+}
+
+.nvc-switch input:checked + .nvc-switch-slider {
+    background-color: #8b5a2b;
+    border-color: #8b5a2b;
+}
+
+.nvc-switch input:checked + .nvc-switch-slider:before {
+    transform: translateX(22px);
+    background-color: #fff;
+}
+
+.nvc-switch-label {
+    color: var(--nvc-text);
+    font-size: 13px;
+}
+
+/* Laser Options Container */
+.nvc-laser-options {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(139, 90, 43, 0.2);
+}
+
+/* Effect Style Dropdown */
+.nvc-laser-style label,
+.nvc-laser-material label,
+.nvc-laser-intensity label {
+    display: block;
+    font-size: 12px;
+    color: var(--nvc-text-muted);
+    margin-bottom: 6px;
+}
+
+.nvc-laser-style select {
+    width: 100%;
+    padding: 10px 12px;
+    background: var(--nvc-surface);
+    border: 1px solid var(--nvc-border);
+    border-radius: 6px;
+    color: var(--nvc-text);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.nvc-laser-style select:focus {
+    outline: none;
+    border-color: #8b5a2b;
+}
+
+/* Material Grid */
+.nvc-material-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.nvc-material-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 8px;
+    background: var(--nvc-surface);
+    border: 1px solid var(--nvc-border);
+    border-radius: 6px;
+    color: var(--nvc-text-muted);
+    font-size: 11px;
+    cursor: pointer;
+    transition: var(--nvc-transition);
+}
+
+.nvc-material-btn:hover {
+    border-color: #8b5a2b;
+    color: var(--nvc-text);
+}
+
+.nvc-material-btn.active {
+    background: rgba(139, 90, 43, 0.2);
+    border-color: #8b5a2b;
+    color: #d4a574;
+}
+
+.nvc-material-icon {
+    font-size: 18px;
+}
+
+.nvc-material-name {
+    font-weight: 500;
+}
+
+/* Intensity Slider */
+.nvc-laser-intensity .nvc-slider-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nvc-intensity-label {
+    font-size: 10px;
+    color: var(--nvc-text-muted);
+    min-width: 30px;
+}
+
+.nvc-laser-intensity input[type="range"] {
+    flex: 1;
+    height: 6px;
+    background: linear-gradient(to right, #d4a574, #654321);
+    border-radius: 3px;
+    appearance: none;
+    cursor: pointer;
+}
+
+.nvc-laser-intensity input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    background: #d4a574;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.nvc-intensity-value-wrap {
+    text-align: center;
+    margin-top: 5px;
+}
+
+.nvc-intensity-value-wrap .nvc-slider-value {
+    color: #d4a574;
+    font-weight: 600;
+}
+
+/* Apply to Text Checkbox */
+.nvc-laser-apply-text {
+    padding-top: 10px;
+    border-top: 1px solid rgba(139, 90, 43, 0.2);
+}
+
+.nvc-checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--nvc-text-muted);
+}
+
+.nvc-checkbox-label input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #8b5a2b;
+}
+
+/* ==========================================================================
+   Laser Effect Visual Styles (Applied to Canvas Objects)
+   ========================================================================== */
+
+/* Material texture backgrounds for preview */
+.nvc-preview-container[data-laser-material="wood"] {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect fill='%238b7355' width='100' height='100'/%3E%3Cg fill='%23765d45' opacity='0.4'%3E%3Cpath d='M0 0h100v2H0zM0 10h100v1H0zM0 23h100v2H0zM0 35h100v1H0zM0 48h100v1H0zM0 60h100v2H0zM0 73h100v1H0zM0 85h100v2H0zM0 97h100v1H0z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.nvc-preview-container[data-laser-material="metal"] {
+    background: linear-gradient(135deg, #71797E 0%, #36454F 50%, #71797E 100%);
+}
+
+.nvc-preview-container[data-laser-material="acrylic"] {
+    background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(200,200,200,0.8) 100%);
+}
+
+.nvc-preview-container[data-laser-material="leather"] {
+    background-color: #8B4513;
+}
+
+.nvc-preview-container[data-laser-material="glass"] {
+    background: linear-gradient(135deg, rgba(200,220,255,0.3) 0%, rgba(255,255,255,0.1) 100%);
+}
+
+.nvc-preview-container[data-laser-material="plastic"] {
+    background-color: #2a2a2a;
+}

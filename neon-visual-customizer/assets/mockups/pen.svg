@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
+  <rect width="600" height="400" fill="#f8f8f8"/>
+  <rect x="100" y="180" width="400" height="40" rx="5" fill="#1a1a1a"/>
+  <polygon points="500,200 530,200 520,190 520,210" fill="#c0c0c0"/>
+  <rect x="100" y="185" width="30" height="30" rx="3" fill="#333"/>
+  <rect x="150" y="190" width="300" height="20" fill="#2a2a2a" rx="3"/>
+  <text x="300" y="205" font-family="Arial, sans-serif" font-size="10" fill="#888888" text-anchor="middle">Pen - Your text here</text>
+</svg>

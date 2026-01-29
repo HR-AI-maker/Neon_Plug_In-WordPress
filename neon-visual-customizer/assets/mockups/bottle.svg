@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
+  <rect width="600" height="400" fill="#f0f0f0"/>
+  <ellipse cx="300" cy="370" rx="60" ry="12" fill="#ddd"/>
+  <rect x="275" y="40" width="50" height="30" rx="3" fill="#333"/>
+  <path d="M260 70 L255 100 L250 360 L350 360 L345 100 L340 70 Z" fill="#4a90d9" stroke="#3a80c9" stroke-width="2"/>
+  <rect x="260" y="150" width="80" height="150" fill="#5aa0e9" rx="5"/>
+  <text x="300" y="215" font-family="Arial, sans-serif" font-size="12" fill="#ffffff" text-anchor="middle">Bottle</text>
+  <text x="300" y="240" font-family="Arial, sans-serif" font-size="8" fill="#cce0f5" text-anchor="middle">Your design here</text>
+</svg>

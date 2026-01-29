@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
+  <rect width="600" height="400" fill="#f5f5f5"/>
+  <ellipse cx="300" cy="280" rx="180" ry="40" fill="#1a1a1a"/>
+  <path d="M120 280 Q120 180 300 150 Q480 180 480 280" fill="#2d2d2d"/>
+  <path d="M180 285 L180 320 Q300 360 420 320 L420 285" fill="#1a1a1a"/>
+  <rect x="220" y="180" width="160" height="80" fill="#3d3d3d" rx="5"/>
+  <text x="300" y="215" font-family="Arial, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle">Cap</text>
+  <text x="300" y="240" font-family="Arial, sans-serif" font-size="9" fill="#aaaaaa" text-anchor="middle">Your design here</text>
+</svg>

@@ -1,0 +1,304 @@
+/**
+ * Neon Visual Customizer - Admin Styles
+ *
+ * @package Neon_Visual_Customizer
+ * @since   1.0.0
+ */
+
+/* Settings Page */
+.nvc-fonts-field label,
+.nvc-formats-field label {
+    display: inline-block;
+    margin-right: 15px;
+    margin-bottom: 8px;
+}
+
+.nvc-colors-field .nvc-color-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.nvc-colors-field .nvc-color-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nvc-colors-field .nvc-color-picker {
+    width: 80px;
+}
+
+.nvc-colors-field .nvc-remove-color {
+    padding: 2px 8px;
+    font-size: 16px;
+    line-height: 1;
+    color: #a00;
+}
+
+.nvc-colors-field .nvc-remove-color:hover {
+    color: #dc3232;
+}
+
+/* Fonts Management Page */
+.nvc-fonts-management h2 {
+    margin-top: 30px;
+}
+
+.nvc-font-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.nvc-font-preview-item {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 15px;
+}
+
+.nvc-font-preview-item .font-name {
+    display: block;
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.nvc-font-preview-item .font-sample {
+    font-size: 24px;
+    display: block;
+}
+
+.nvc-custom-font-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px 15px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+.nvc-custom-font-item .font-name {
+    font-weight: 600;
+    flex: 1;
+}
+
+.nvc-custom-font-item .font-file {
+    color: #666;
+    font-size: 12px;
+}
+
+.nvc-no-fonts,
+.nvc-no-mockups {
+    color: #666;
+    font-style: italic;
+}
+
+.nvc-upload-font {
+    margin-top: 20px;
+}
+
+/* Mockups Management Page */
+.nvc-mockups-management {
+    max-width: 1200px;
+}
+
+.nvc-mockup-section {
+    margin-bottom: 40px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #ddd;
+}
+
+.nvc-mockup-section:last-child {
+    border-bottom: none;
+}
+
+.nvc-mockup-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.nvc-mockup-item {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 10px;
+    text-align: center;
+}
+
+.nvc-mockup-item img {
+    max-width: 100%;
+    height: 120px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+.nvc-mockup-item .mockup-name {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 10px;
+    word-break: break-word;
+}
+
+/* Product Data Tab Styles */
+#nvc_customizer_data {
+    padding: 15px;
+}
+
+#nvc_customizer_data h4 {
+    margin: 20px 0 10px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #eee;
+}
+
+#nvc_customizer_data .options_group:first-child {
+    padding-top: 0;
+}
+
+.nvc-fonts-checklist {
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    padding: 10px;
+    background: #fff;
+}
+
+.nvc-fonts-checklist label {
+    display: block;
+    padding: 5px 0;
+}
+
+.nvc-fonts-checklist label:hover {
+    background: #f5f5f5;
+}
+
+.nvc-product-colors .nvc-color-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 5px 10px 5px 0;
+}
+
+.nvc-product-colors .nvc-color-picker {
+    width: 70px;
+}
+
+.nvc-product-colors .nvc-remove-color {
+    padding: 2px 6px;
+    font-size: 14px;
+    color: #a00;
+    cursor: pointer;
+}
+
+#nvc-product-add-color {
+    margin-top: 10px;
+}
+
+/* Mockup Upload */
+.nvc-mockup-upload {
+    margin-bottom: 10px;
+}
+
+.nvc-mockup-preview {
+    margin-bottom: 10px;
+}
+
+.nvc-mockup-preview img {
+    max-width: 300px;
+    max-height: 200px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+/* Conditional Options */
+.nvc-conditional-options {
+    display: none;
+}
+
+.nvc-conditional-options.nvc-visible {
+    display: block;
+}
+
+/* Order Item Customization Display */
+.nvc-customization {
+    min-width: 200px;
+}
+
+.nvc-order-preview {
+    margin-bottom: 10px;
+}
+
+.nvc-order-preview img {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.nvc-order-details p {
+    margin: 5px 0;
+    font-size: 13px;
+}
+
+/* Color Picker Wrapper */
+.wp-picker-container {
+    display: inline-block;
+}
+
+/* Admin Notice Styling */
+.notice.nvc-notice {
+    border-left-color: #ff0080;
+}
+
+.notice.nvc-notice .nvc-icon {
+    float: left;
+    margin-right: 10px;
+}
+
+/* Loading States */
+.nvc-loading {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.nvc-loading::after {
+    content: '';
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #ccc;
+    border-top-color: #333;
+    border-radius: 50%;
+    animation: nvc-spin 0.8s linear infinite;
+    margin-left: 10px;
+    vertical-align: middle;
+}
+
+@keyframes nvc-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Responsive */
+@media screen and (max-width: 782px) {
+    .nvc-font-preview-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nvc-mockup-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .nvc-font-preview-grid,
+    .nvc-mockup-list {
+        grid-template-columns: 1fr;
+    }
+}
