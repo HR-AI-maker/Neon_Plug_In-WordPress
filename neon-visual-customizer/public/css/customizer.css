@@ -225,6 +225,25 @@
     max-height: 100%;
 }
 
+/* Fabric.js canvas wrapper - ensure it's interactive */
+.canvas-container {
+    position: relative !important;
+    user-select: none;
+    touch-action: none;
+}
+
+.canvas-container canvas {
+    position: absolute;
+    touch-action: none;
+}
+
+/* Upper canvas (interactive layer) needs to receive all events */
+.canvas-container .upper-canvas {
+    cursor: default !important;
+    touch-action: none !important;
+    pointer-events: auto !important;
+}
+
 #nvc-three-container {
     width: 100%;
     height: 100%;
@@ -388,13 +407,27 @@
 .nvc-form-group select {
     width: 100%;
     padding: 12px 15px;
-    background: var(--nvc-surface);
+    background: var(--nvc-surface) !important;
     border: 1px solid var(--nvc-border);
     border-radius: var(--nvc-radius);
-    color: var(--nvc-text);
+    color: var(--nvc-text) !important;
     font-size: 15px;
     resize: none;
     transition: var(--nvc-transition);
+}
+
+/* Text input specific - ensure visibility */
+#nvc-text-input {
+    background: #16162a !important;
+    color: #ffffff !important;
+    font-size: 16px;
+    line-height: 1.5;
+    caret-color: #ff0080;
+}
+
+#nvc-text-input::placeholder {
+    color: #a0a0b0 !important;
+    opacity: 1;
 }
 
 .nvc-form-group textarea:focus,
@@ -837,6 +870,34 @@
 
 .nvc-qty-wrapper input:focus {
     outline: none;
+}
+
+/* Reset Button */
+.nvc-reset-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px 20px;
+    background: transparent;
+    border: 2px solid var(--nvc-border);
+    border-radius: var(--nvc-radius);
+    color: var(--nvc-text);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--nvc-transition);
+}
+
+.nvc-reset-btn:hover {
+    border-color: var(--nvc-danger, #ff4757);
+    color: var(--nvc-danger, #ff4757);
+    background: rgba(255, 71, 87, 0.1);
+}
+
+.nvc-reset-btn svg {
+    width: 16px;
+    height: 16px;
 }
 
 /* Add to Cart Button */

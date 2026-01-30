@@ -359,6 +359,76 @@ $enable_3d = get_option( 'nvc_enable_3d_preview', false );
                                         <?php esc_html_e( 'Add Text Layer', 'neon-visual-customizer' ); ?>
                                     </button>
                                 </div>
+
+                                <!-- Laser Print Effect for Text -->
+                                <?php if ( ! empty( $features['laser_printing'] ) || ! empty( $features['text'] ) ) : ?>
+                                <div class="nvc-form-group nvc-laser-effect-text">
+                                    <label><?php esc_html_e( 'Laser Print Effect', 'neon-visual-customizer' ); ?></label>
+
+                                    <div class="nvc-laser-toggle">
+                                        <label class="nvc-switch">
+                                            <input type="checkbox" id="nvc-laser-text-enabled">
+                                            <span class="nvc-switch-slider"></span>
+                                        </label>
+                                        <span class="nvc-switch-label"><?php esc_html_e( 'Enable Laser Effect on Text', 'neon-visual-customizer' ); ?></span>
+                                    </div>
+
+                                    <div class="nvc-laser-text-options" style="display: none;">
+                                        <!-- Effect Style -->
+                                        <div class="nvc-laser-style">
+                                            <label for="nvc-laser-text-style"><?php esc_html_e( 'Effect Style', 'neon-visual-customizer' ); ?></label>
+                                            <select id="nvc-laser-text-style">
+                                                <option value="engraved"><?php esc_html_e( 'Engraved / Etched', 'neon-visual-customizer' ); ?></option>
+                                                <option value="burn"><?php esc_html_e( 'Burn / Scorch', 'neon-visual-customizer' ); ?></option>
+                                            </select>
+                                        </div>
+
+                                        <!-- Material -->
+                                        <div class="nvc-laser-material">
+                                            <label><?php esc_html_e( 'Material', 'neon-visual-customizer' ); ?></label>
+                                            <div class="nvc-material-grid">
+                                                <button type="button" class="nvc-material-text-btn active" data-material="wood" title="<?php esc_attr_e( 'Wood', 'neon-visual-customizer' ); ?>">
+                                                    <span class="nvc-material-icon">🪵</span>
+                                                    <span class="nvc-material-name"><?php esc_html_e( 'Wood', 'neon-visual-customizer' ); ?></span>
+                                                </button>
+                                                <button type="button" class="nvc-material-text-btn" data-material="metal" title="<?php esc_attr_e( 'Metal', 'neon-visual-customizer' ); ?>">
+                                                    <span class="nvc-material-icon">🔩</span>
+                                                    <span class="nvc-material-name"><?php esc_html_e( 'Metal', 'neon-visual-customizer' ); ?></span>
+                                                </button>
+                                                <button type="button" class="nvc-material-text-btn" data-material="acrylic" title="<?php esc_attr_e( 'Acrylic', 'neon-visual-customizer' ); ?>">
+                                                    <span class="nvc-material-icon">💎</span>
+                                                    <span class="nvc-material-name"><?php esc_html_e( 'Acrylic', 'neon-visual-customizer' ); ?></span>
+                                                </button>
+                                                <button type="button" class="nvc-material-text-btn" data-material="leather" title="<?php esc_attr_e( 'Leather', 'neon-visual-customizer' ); ?>">
+                                                    <span class="nvc-material-icon">🧳</span>
+                                                    <span class="nvc-material-name"><?php esc_html_e( 'Leather', 'neon-visual-customizer' ); ?></span>
+                                                </button>
+                                                <button type="button" class="nvc-material-text-btn" data-material="glass" title="<?php esc_attr_e( 'Glass', 'neon-visual-customizer' ); ?>">
+                                                    <span class="nvc-material-icon">🥃</span>
+                                                    <span class="nvc-material-name"><?php esc_html_e( 'Glass', 'neon-visual-customizer' ); ?></span>
+                                                </button>
+                                                <button type="button" class="nvc-material-text-btn" data-material="plastic" title="<?php esc_attr_e( 'Plastic', 'neon-visual-customizer' ); ?>">
+                                                    <span class="nvc-material-icon">🧴</span>
+                                                    <span class="nvc-material-name"><?php esc_html_e( 'Plastic', 'neon-visual-customizer' ); ?></span>
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                        <!-- Intensity -->
+                                        <div class="nvc-laser-intensity">
+                                            <label for="nvc-laser-text-intensity"><?php esc_html_e( 'Intensity', 'neon-visual-customizer' ); ?></label>
+                                            <div class="nvc-slider-control">
+                                                <span class="nvc-intensity-label"><?php esc_html_e( 'Light', 'neon-visual-customizer' ); ?></span>
+                                                <input type="range" id="nvc-laser-text-intensity" min="0" max="100" value="50">
+                                                <span class="nvc-intensity-label"><?php esc_html_e( 'Deep', 'neon-visual-customizer' ); ?></span>
+                                            </div>
+                                            <div class="nvc-intensity-value-wrap">
+                                                <span class="nvc-slider-value"><span id="nvc-laser-text-intensity-value">50</span>%</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <?php endif; ?>
                             </div>
                         <?php endif; ?>
 
@@ -753,6 +823,14 @@ $enable_3d = get_option( 'nvc_enable_3d_preview', false );
                     <button type="button" class="nvc-qty-btn nvc-qty-plus">+</button>
                 </div>
             </div>
+
+            <button type="button" class="nvc-reset-btn button" id="nvc-reset-customizer" onclick="if(window.NVCCustomizer && typeof window.NVCCustomizer.resetCustomizer === 'function'){ window.NVCCustomizer.resetCustomizer(); }" title="<?php esc_attr_e( 'Reset all customizations', 'neon-visual-customizer' ); ?>">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                    <path d="M3 3v5h5"></path>
+                </svg>
+                <span><?php esc_html_e( 'Reset', 'neon-visual-customizer' ); ?></span>
+            </button>
 
             <button type="button" class="nvc-add-to-cart button alt" id="nvc-add-to-cart">
                 <span class="nvc-btn-text"><?php esc_html_e( 'Add to Cart', 'neon-visual-customizer' ); ?></span>

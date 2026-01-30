@@ -77,20 +77,28 @@ class NVC_Loader {
      * Load required plugin files
      */
     private function load_dependencies() {
-        // Admin class
-        require_once NVC_PLUGIN_DIR . 'includes/class-nvc-admin.php';
+        $includes_dir = NVC_PLUGIN_DIR . 'includes/';
 
-        // Frontend class
-        require_once NVC_PLUGIN_DIR . 'includes/class-nvc-frontend.php';
+        // Required files
+        $required_files = array(
+            'class-nvc-admin.php',
+            'class-nvc-frontend.php',
+            'class-nvc-ajax.php',
+            'class-nvc-cart.php',
+            'class-nvc-product-types.php',
+        );
 
-        // AJAX handlers class
-        require_once NVC_PLUGIN_DIR . 'includes/class-nvc-ajax.php';
-
-        // Cart integration class
-        require_once NVC_PLUGIN_DIR . 'includes/class-nvc-cart.php';
-
-        // Product types configuration
-        require_once NVC_PLUGIN_DIR . 'includes/class-nvc-product-types.php';
+        // Check and load each file
+        foreach ( $required_files as $file ) {
+            $file_path = $includes_dir . $file;
+            if ( file_exists( $file_path ) ) {
+                require_once $file_path;
+            } else {
+                // Log error for debugging
+                error_log( 'Neon Visual Customizer: Missing file - ' . $file_path );
+                return;
+            }
+        }
 
         // Instantiate classes
         $this->admin    = new NVC_Admin();

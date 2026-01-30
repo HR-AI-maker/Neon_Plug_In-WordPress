@@ -291,7 +291,14 @@ function nvc_init() {
     );
 
     // Include required files
-    require_once NVC_PLUGIN_DIR . 'includes/class-nvc-loader.php';
+    $loader_file = NVC_PLUGIN_DIR . 'includes/class-nvc-loader.php';
+    if ( ! file_exists( $loader_file ) ) {
+        add_action( 'admin_notices', function() {
+            echo '<div class="notice notice-error"><p><strong>Neon Visual Product Customizer:</strong> Plugin files are missing. Please reinstall the plugin.</p></div>';
+        });
+        return;
+    }
+    require_once $loader_file;
 
     // Initialize the loader
     $loader = new NVC_Loader();

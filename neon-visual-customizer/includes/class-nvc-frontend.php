@@ -179,6 +179,10 @@ class NVC_Frontend {
                 'totalPrice'      => __( 'Total Price', 'neon-visual-customizer' ),
                 'addedToCart'     => __( 'Added to cart!', 'neon-visual-customizer' ),
                 'errorAddingToCart' => __( 'Error adding to cart. Please try again.', 'neon-visual-customizer' ),
+                'confirmReset'    => __( 'Are you sure you want to reset all customizations?', 'neon-visual-customizer' ),
+            ),
+            'i18n' => array(
+                'confirmReset'    => __( 'Are you sure you want to reset all customizations?', 'neon-visual-customizer' ),
             ),
         ));
     }
@@ -316,7 +320,10 @@ class NVC_Frontend {
         }
 
         // Include the modal template
-        include NVC_PLUGIN_DIR . 'templates/customizer-modal.php';
+        $template_path = NVC_PLUGIN_DIR . 'templates/customizer-modal.php';
+        if ( file_exists( $template_path ) ) {
+            include $template_path;
+        }
     }
 
     /**

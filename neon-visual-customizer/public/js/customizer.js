@@ -544,6 +544,17 @@
             });
 
             // ========================================
+            // Reset Customizer
+            // ========================================
+
+            // Reset button click
+            $(document).on('click', '#nvc-reset-customizer', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                self.resetCustomizer();
+            });
+
+            // ========================================
             // Laser Print Effect Controls
             // ========================================
 
@@ -607,6 +618,70 @@
                 }
             });
 
+            // ========================================
+            // Laser Text Effect Controls (Text Tab)
+            // ========================================
+
+            // Laser text effect enable/disable toggle
+            $(document).on('change', '#nvc-laser-text-enabled', function() {
+                var enabled = $(this).is(':checked');
+                self.design.laserEffect.enabled = enabled;
+                self.design.laserEffect.applyToText = enabled;
+
+                // Show/hide laser text options
+                if (enabled) {
+                    $('.nvc-laser-text-options').slideDown(200);
+                } else {
+                    $('.nvc-laser-text-options').slideUp(200);
+                }
+
+                if (self.canvasEngine) {
+                    self.canvasEngine.setLaserEnabled(enabled);
+                    self.canvasEngine.setLaserApplyToText(enabled);
+                }
+                self.updatePreview();
+            });
+
+            // Laser text effect style
+            $(document).on('change', '#nvc-laser-text-style', function() {
+                var style = $(this).val();
+                self.design.laserEffect.style = style;
+                if (self.canvasEngine) {
+                    self.canvasEngine.setLaserStyle(style);
+                }
+                self.updatePreview();
+            });
+
+            // Laser text effect material
+            $(document).on('click', '.nvc-material-text-btn', function() {
+                var material = $(this).data('material');
+                $('.nvc-material-text-btn').removeClass('active');
+                $(this).addClass('active');
+                self.design.laserEffect.material = material;
+
+                // Update preview container background
+                $('.nvc-preview-container').attr('data-laser-material', material);
+
+                if (self.canvasEngine) {
+                    self.canvasEngine.setLaserMaterial(material);
+                }
+                self.updatePreview();
+            });
+
+            // Laser text effect intensity
+            $(document).on('input change', '#nvc-laser-text-intensity', function() {
+                var intensity = parseInt($(this).val()) || 50;
+                self.design.laserEffect.intensity = intensity;
+                $('#nvc-laser-text-intensity-value').text(intensity);
+                console.log('Laser intensity changed to:', intensity);
+                if (self.canvasEngine && typeof self.canvasEngine.setLaserIntensity === 'function') {
+                    self.canvasEngine.setLaserIntensity(intensity);
+                }
+                if (typeof self.updatePreview === 'function') {
+                    self.updatePreview();
+                }
+            });
+
             // ESC key to close modal
             $(document).on('keyup', function(e) {
                 if (e.key === 'Escape') {
@@ -642,6 +717,7 @@
          * Open customizer modal
          */
         openModal: function() {
+            var self = this;
             const modal = $('#nvc-customizer-modal');
 
             // Reset success message
@@ -662,6 +738,15 @@
 
             // Calculate initial price
             this.calculatePrice();
+
+            // Refresh canvas after modal is fully visible to fix drag issues
+            setTimeout(function() {
+                if (self.canvasEngine && self.canvasEngine.canvas) {
+                    self.canvasEngine.canvas.calcOffset();
+                    self.canvasEngine.canvas.requestRenderAll();
+                    console.log('Canvas refreshed for interactivity');
+                }
+            }, 350);
         },
 
         /**
@@ -709,6 +794,217 @@
             if (this.neonEffects) {
                 this.neonEffects.stopAnimation();
             }
+        },
+
+        /**
+         * Reset customizer to default values
+         */
+        resetCustomizer: function() {
+            var self = this;
+
+            console.log('NVC Reset: Function called');
+
+            // Get confirmation message
+            var confirmMsg = 'Are you sure you want to reset all customizations?';
+            try {
+                if (this.config && this.config.i18n && this.config.i18n.confirmReset) {
+                    confirmMsg = this.config.i18n.confirmReset;
+                } else if (this.config && this.config.strings && this.config.strings.confirmReset) {
+                    confirmMsg = this.config.strings.confirmReset;
+                }
+            } catch(e) {
+                console.log('NVC Reset: Error getting config', e);
+            }
+
+            // Confirm reset
+            if (!confirm(confirmMsg)) {
+                console.log('NVC Reset: User cancelled');
+                return;
+            }
+
+            console.log('NVC Reset: User confirmed, resetting...');
+
+            // Get default values from config
+            var defaultFont = '';
+            var defaultColor = '#ff0080';
+            var defaultSize = '';
+
+            if (this.config && this.config.fonts && this.config.fonts.length > 0) {
+                defaultFont = this.config.fonts[0];
+            }
+            if (this.config && this.config.colors && this.config.colors.length > 0) {
+                defaultColor = this.config.colors[0];
+            }
+            if (this.config && this.config.sizes) {
+                var sizeKeys = Object.keys(this.config.sizes);
+                if (sizeKeys.length > 0) {
+                    defaultSize = sizeKeys[0];
+                }
+            }
+
+            // Reset design state to defaults
+            this.design = {
+                text: '',
+                font: defaultFont,
+                fontSize: 48,
+                color: defaultColor,
+                glowColor: defaultColor,
+                glowStrength: 20,
+                tubeColor: '#ffffff',
+                size: defaultSize,
+                uploadedImage: '',
+                imagePosition: 'center',
+                imageManualPosition: null,
+                imageScale: 50,
+                imageRotation: 0,
+                imageFlipX: false,
+                imageFlipY: false,
+                imageCrop: null,
+                animation: 'static',
+                textManualPosition: null,
+                textAlign: 'center',
+                letterSpacing: 0,
+                textCurve: 0,
+                textLayers: [],
+                activeZone: 'front',
+                zones: {
+                    front: null,
+                    back: null,
+                    left: null,
+                    right: null,
+                    sleeves: null
+                },
+                laserEffect: {
+                    enabled: false,
+                    style: 'engraved',
+                    material: 'wood',
+                    intensity: 50,
+                    applyToText: true
+                }
+            };
+
+            // Reset UI elements
+            $('#nvc-text-input').val('').trigger('input');
+            $('#nvc-char-count').text('0');
+
+            // Reset font select
+            if (defaultFont) {
+                $('#nvc-font-select').val(defaultFont).trigger('change');
+            }
+
+            // Reset font size
+            $('#nvc-font-size').val(48).trigger('input');
+            $('#nvc-font-size-value').text('48');
+
+            // Reset colors - select first color
+            $('#nvc-glow-colors .nvc-color-swatch').removeClass('active').first().addClass('active');
+            $('#nvc-text-colors .nvc-color-swatch').removeClass('active').first().addClass('active');
+            $('#nvc-tube-colors .nvc-color-swatch').removeClass('active').first().addClass('active');
+            $('#nvc-glow-color').val(defaultColor);
+            $('#nvc-text-color').val(defaultColor);
+
+            // Reset glow strength
+            $('#nvc-glow-strength').val(20).trigger('input');
+            $('#nvc-glow-strength-value').text('20');
+
+            // Reset size - select first size
+            $('#nvc-size-options .nvc-size-option').removeClass('active').first().addClass('active');
+
+            // Reset animation
+            $('#nvc-animation-options .nvc-animation-option').removeClass('active');
+            $('#nvc-animation-options .nvc-animation-option[data-animation="static"]').addClass('active');
+
+            // Reset image upload
+            $('#nvc-uploaded-image-url').val('');
+            $('#nvc-image-upload').val('');
+            $('.nvc-upload-preview').hide();
+            $('#nvc-uploaded-image-preview').attr('src', '');
+            $('.nvc-upload-placeholder').show();
+            $('.nvc-image-position').hide();
+            $('.nvc-image-controls').hide();
+            $('.nvc-image-adjustments').hide();
+
+            // Reset image controls
+            $('#nvc-image-scale').val(50);
+            $('#nvc-scale-value').text('50%');
+            $('#nvc-image-rotation').val(0);
+            $('#nvc-rotation-value').text('0°');
+            $('#nvc-flip-horizontal').removeClass('active');
+            $('#nvc-flip-vertical').removeClass('active');
+            $('.nvc-rotation-preset').removeClass('active');
+            $('.nvc-rotation-preset[data-angle="0"]').addClass('active');
+
+            // Reset text enhancements
+            $('.nvc-text-align-btn').removeClass('active');
+            $('.nvc-text-align-btn[data-align="center"]').addClass('active');
+            $('#nvc-letter-spacing').val(0);
+            $('#nvc-letter-spacing-value').text('0');
+            $('#nvc-text-curve').val(0);
+            $('#nvc-text-curve-value').text('0');
+
+            // Reset laser effect (image tab)
+            $('#nvc-laser-enabled').prop('checked', false);
+            $('.nvc-laser-options').hide();
+            $('#nvc-laser-style').val('engraved');
+            $('.nvc-material-btn').removeClass('active');
+            $('.nvc-material-btn[data-material="wood"]').addClass('active');
+            $('#nvc-laser-intensity').val(50);
+            $('#nvc-laser-intensity-value').text('50');
+            $('#nvc-laser-apply-text').prop('checked', true);
+
+            // Reset laser effect (text tab)
+            $('#nvc-laser-text-enabled').prop('checked', false);
+            $('.nvc-laser-text-options').hide();
+            $('#nvc-laser-text-style').val('engraved');
+            $('.nvc-material-text-btn').removeClass('active');
+            $('.nvc-material-text-btn[data-material="wood"]').addClass('active');
+            $('#nvc-laser-text-intensity').val(50);
+            $('#nvc-laser-text-intensity-value').text('50');
+
+            // Reset laser effect in canvas
+            if (this.canvasEngine && typeof this.canvasEngine.setLaserEnabled === 'function') {
+                this.canvasEngine.setLaserEnabled(false);
+            }
+            if (this.canvasEngine && typeof this.canvasEngine.setLaserStyle === 'function') {
+                this.canvasEngine.setLaserStyle('engraved');
+            }
+            if (this.canvasEngine && typeof this.canvasEngine.setLaserMaterial === 'function') {
+                this.canvasEngine.setLaserMaterial('wood');
+            }
+            if (this.canvasEngine && typeof this.canvasEngine.setLaserIntensity === 'function') {
+                this.canvasEngine.setLaserIntensity(50);
+            }
+
+            // Reset canvas
+            if (this.canvasEngine && typeof this.canvasEngine.clear === 'function') {
+                this.canvasEngine.clear();
+            }
+            if (this.canvasEngine && typeof this.canvasEngine.clearHistory === 'function') {
+                this.canvasEngine.clearHistory();
+            }
+
+            // Reset 3D preview
+            if (window.NVCThreePreview && window.NVCThreePreview.isInitialized) {
+                window.NVCThreePreview.update(this.design);
+            }
+
+            // Update preview
+            if (typeof this.updatePreview === 'function') {
+                this.updatePreview();
+            }
+
+            // Recalculate price
+            if (typeof this.calculatePrice === 'function') {
+                this.calculatePrice();
+            }
+
+            // Switch to first tab
+            this.switchTab('text');
+
+            console.log('NVC Reset: Complete!');
+
+            // Show user feedback
+            alert('Customization has been reset!');
         },
 
         /**

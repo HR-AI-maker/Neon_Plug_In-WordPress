@@ -120,7 +120,30 @@
             this.history.states = [];
             this.history.currentIndex = -1;
 
+            // Enable touch support for mobile devices
+            fabric.isTouchSupported = true;
+
+            // Add window resize handler to recalculate canvas offset
+            var self = this;
+            $(window).on('resize.nvcCanvas', function() {
+                if (self.canvas) {
+                    self.canvas.calcOffset();
+                }
+            });
+
             return this;
+        },
+
+        /**
+         * Refresh canvas for interactivity
+         * Call this when canvas visibility changes
+         */
+        refreshCanvas: function() {
+            if (this.canvas) {
+                this.canvas.calcOffset();
+                this.canvas.requestRenderAll();
+                console.log('Canvas refreshed');
+            }
         },
 
         /**
@@ -368,12 +391,20 @@
             // Add to canvas
             this.canvas.add(text);
             this.canvas.bringToFront(text);
-            this.canvas.renderAll();
+
+            // Make text selectable and set as active
+            text.setCoords();
+            this.canvas.setActiveObject(text);
+            this.canvas.requestRenderAll();
 
             // Apply text curve if set
             if (design.textCurve && design.textCurve !== 0) {
                 this.setCurvedText(design.textCurve);
             }
+
+            // Ensure canvas is interactive
+            this.canvas.selection = true;
+            this.canvas.interactive = true;
         },
 
         /**
